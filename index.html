@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bundle Bites — Global Cravings, Local Delivery</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D0D0D;
+    --surface: #161616;
+    --card: #1E1E1E;
+    --accent: #FF5C2B;
+    --accent2: #FFD166;
+    --accent3: #06D6A0;
+    --text: #F0EDE8;
+    --muted: #888;
+    --border: rgba(255,255,255,0.08);
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    background: rgba(13,13,13,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 800; font-size: 1.3rem;
+    color: var(--text); letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.9rem;
+    letter-spacing: 0.5px; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    background: var(--accent); color: #fff;
+    border: none; border-radius: 100px;
+    padding: 10px 24px; font-family: var(--font-display);
+    font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    letter-spacing: 0.3px; transition: transform 0.2s, opacity 0.2s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center;
+    padding: 140px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 20% 80%, rgba(255,92,43,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 80% 20%, rgba(255,209,102,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 60% 90%, rgba(6,214,160,0.10) 0%, transparent 60%);
+  }
+  .hero-noise {
+    position: absolute; inset: 0; z-index: 0; opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,92,43,0.12); border: 1px solid rgba(255,92,43,0.3);
+    border-radius: 100px; padding: 6px 16px;
+    font-size: 0.8rem; color: var(--accent); font-weight: 500;
+    margin-bottom: 28px; letter-spacing: 0.5px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 8vw, 7rem);
+    font-weight: 800; line-height: 0.95;
+    letter-spacing: -3px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  h1 .line2 { color: var(--accent); display: block; }
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--muted); max-width: 520px;
+    margin: 28px auto 0; font-weight: 300;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 16px; margin-top: 44px;
+    justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+    border: none; border-radius: 100px;
+    padding: 16px 36px; font-family: var(--font-display);
+    font-weight: 700; font-size: 1rem; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 32px rgba(255,92,43,0.35);
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(255,92,43,0.45); }
+  .btn-ghost {
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border); border-radius: 100px;
+    padding: 16px 36px; font-family: var(--font-display);
+    font-weight: 600; font-size: 1rem; cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.04); }
+  .hero-stat-row {
+    display: flex; gap: 48px; margin-top: 72px; justify-content: center;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num {
+    font-family: var(--font-display); font-size: 2rem; font-weight: 800;
+    color: var(--accent2);
+  }
+  .hero-stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+  /* ── SECTIONS COMMON ── */
+  section { position: relative; z-index: 1; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800; letter-spacing: -1.5px; line-height: 1.05;
+  }
+  .section-body {
+    color: var(--muted); font-weight: 300;
+    font-size: 1.05rem; line-height: 1.75;
+  }
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── PROBLEM ── */
+  .problem {
+    padding: 100px 24px;
+    background: var(--surface);
+  }
+  .problem-inner {
+    max-width: 1140px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .problem-cards { display: flex; flex-direction: column; gap: 16px; }
+  .problem-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px;
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .problem-icon {
+    width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+  }
+  .problem-card-title { font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+  .problem-card-text { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── SOLUTION ── */
+  .solution { padding: 100px 24px; }
+  .solution-inner {
+    max-width: 1140px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .solution-features { display: flex; flex-direction: column; gap: 24px; margin-top: 32px; }
+  .solution-feat {
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .feat-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); margin-top: 8px; flex-shrink: 0;
+  }
+  .feat-title { font-family: var(--font-display); font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+  .feat-desc { font-size: 0.9rem; color: var(--muted); }
+  .solution-visual {
+    background: var(--card); border-radius: 24px;
+    border: 1px solid var(--border); padding: 40px;
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+  }
+  .snack-emoji-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    font-size: 2rem; text-align: center;
+  }
+  .snack-emoji-grid span {
+    background: rgba(255,255,255,0.04); border-radius: 12px;
+    padding: 12px; display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s;
+  }
+  .snack-emoji-grid span:hover { transform: scale(1.15); }
+  .solution-tagline {
+    font-family: var(--font-display); font-size: 1.1rem; font-weight: 700;
+    color: var(--accent2); text-align: center;
+  }
+
+  /* ── BUNDLES ── */
+  .bundles { padding: 100px 24px; background: var(--surface); }
+  .bundles-head { text-align: center; margin-bottom: 56px; }
+  .bundles-grid {
+    max-width: 900px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .bundle-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 24px; padding: 36px 28px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    transition: transform 0.25s, border-color 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .bundle-card:hover { transform: translateY(-6px); border-color: rgba(255,255,255,0.18); }
+  .bundle-card.featured {
+    border-color: var(--accent);
+    box-shadow: 0 0 40px rgba(255,92,43,0.2);
+  }
+  .bundle-badge {
+    position: absolute; top: 18px; right: 18px;
+    background: var(--accent); color: #fff;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px;
+    padding: 4px 10px; border-radius: 100px;
+  }
+  .bundle-emoji { font-size: 3rem; margin-bottom: 16px; }
+  .bundle-name {
+    font-family: var(--font-display); font-weight: 800; font-size: 1.3rem;
+    letter-spacing: -0.5px; margin-bottom: 6px;
+  }
+  .bundle-count { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; }
+  .bundle-price {
+    font-family: var(--font-display); font-weight: 800;
+    font-size: 2.2rem; color: var(--accent2);
+    letter-spacing: -1px;
+  }
+  .bundle-price span { font-size: 1rem; font-weight: 400; color: var(--muted); }
+  .bundle-features {
+    list-style: none; margin: 20px 0 28px;
+    display: flex; flex-direction: column; gap: 8px;
+    width: 100%;
+  }
+  .bundle-features li {
+    font-size: 0.85rem; color: var(--muted);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .bundle-features li::before { content: '✓'; color: var(--accent3); font-weight: 700; }
+  .bundle-btn {
+    width: 100%; border-radius: 100px; padding: 13px;
+    font-family: var(--font-display); font-weight: 700; font-size: 0.9rem;
+    cursor: pointer; transition: all 0.2s; border: none;
+  }
+  .bundle-btn.solid { background: var(--accent); color: #fff; }
+  .bundle-btn.solid:hover { opacity: 0.88; }
+  .bundle-btn.outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .bundle-btn.outline:hover { border-color: var(--accent); color: var(--accent); }
+  .sub-note { text-align: center; color: var(--muted); font-size: 0.88rem; margin-top: 20px; }
+  .sub-note strong { color: var(--accent3); }
+
+  /* ── VALUE PROPS ── */
+  .values { padding: 100px 24px; }
+  .values-head { text-align: center; margin-bottom: 56px; }
+  .values-grid {
+    max-width: 1140px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  }
+  .value-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 32px 24px;
+  }
+  .value-icon { font-size: 2rem; margin-bottom: 16px; }
+  .value-title { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+  .value-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+
+  /* ── HOW IT WORKS ── */
+  .how { padding: 100px 24px; background: var(--surface); }
+  .how-head { text-align: center; margin-bottom: 60px; }
+  .how-steps {
+    max-width: 900px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; position: relative;
+  }
+  .how-steps::before {
+    content: '';
+    position: absolute; top: 28px; left: calc(16.67% + 16px); right: calc(16.67% + 16px);
+    height: 1px; background: var(--border); z-index: 0;
+  }
+  .how-step {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 0 20px; position: relative; z-index: 1;
+  }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--card); border: 2px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-weight: 800; font-size: 1.1rem;
+    color: var(--accent); margin-bottom: 20px;
+  }
+  .step-title { font-family: var(--font-display); font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
+  .step-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── MARKET ── */
+  .market { padding: 100px 24px; }
+  .market-inner {
+    max-width: 1140px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .market-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .market-stat-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px;
+  }
+  .stat-num {
+    font-family: var(--font-display); font-weight: 800;
+    font-size: 2.4rem; letter-spacing: -1.5px;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 120px 24px;
+    background: var(--surface);
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-glow {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(255,92,43,0.15) 0%, transparent 70%);
+  }
+  .cta-section .section-title { max-width: 600px; margin: 0 auto 20px; }
+  .cta-section .section-body { max-width: 480px; margin: 0 auto 40px; }
+  .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .cta-meta { font-size: 0.85rem; color: var(--muted); margin-top: 20px; }
+  .cta-meta a { color: var(--accent); text-decoration: none; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg); border-top: 1px solid var(--border);
+    padding: 40px 24px; text-align: center;
+  }
+  .footer-inner {
+    max-width: 1140px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: gap;
+  }
+  .footer-logo {
+    font-family: var(--font-display); font-weight: 800; font-size: 1.1rem;
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 0.85rem; color: var(--muted); text-decoration: none; }
+  .footer-links a:hover { color: var(--text); }
+  .footer-copy { font-size: 0.82rem; color: var(--muted); margin-top: 24px; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .problem-inner, .solution-inner, .market-inner { grid-template-columns: 1fr; gap: 40px; }
+    .bundles-grid { grid-template-columns: 1fr; max-width: 400px; }
+    .values-grid { grid-template-columns: 1fr 1fr; }
+    .how-steps { grid-template-columns: 1fr; }
+    .how-steps::before { display: none; }
+    .how-step { flex-direction: row; text-align: left; gap: 16px; align-items: flex-start; margin-bottom: 32px; }
+    .step-num { flex-shrink: 0; }
+    .footer-inner { flex-direction: column; gap: 24px; }
+    .hero-stat-row { gap: 24px; }
+  }
+  @media (max-width: 540px) {
+    .values-grid { grid-template-columns: 1fr; }
+    .market-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Bundle<span>Bites</span></div>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#bundles">Bundles</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#market">About</a></li>
+  </ul>
+  <a href="#bundles" class="nav-cta">Order Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-noise"></div>
+  <div style="position:relative;z-index:1">
+    <div class="hero-badge">Now delivering to MMU Melaka campus</div>
+    <h1>Global Cravings,<span class="line2">Local Delivery.</span></h1>
+    <p class="hero-sub">Curated snack bundles featuring imported &amp; premium snacks — delivered right to your dorm or campus pickup point.</p>
+    <div class="hero-actions">
+      <a href="#bundles" class="btn-primary">Explore Bundles</a>
+      <a href="#how" class="btn-ghost">How It Works</a>
+    </div>
+    <div class="hero-stat-row">
+      <div class="hero-stat">
+        <div class="hero-stat-num">RM15</div>
+        <div class="hero-stat-label">Starts from</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">12+</div>
+        <div class="hero-stat-label">Snacks in Deluxe</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">10%</div>
+        <div class="hero-stat-label">Subscriber discount</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="problem-inner">
+    <div>
+      <p class="section-label reveal">The Problem</p>
+      <h2 class="section-title reveal">Campus life shouldn't mean boring snacks.</h2>
+      <p class="section-body reveal" style="margin-top:20px">MMU Melaka is nestled in Ayer Keroh — far from major shopping areas. Students without personal transport are stuck with whatever the nearby mini-mart carries. We're here to fix that.</p>
+    </div>
+    <div class="problem-cards">
+      <div class="problem-card reveal">
+        <div class="problem-icon" style="background:rgba(255,92,43,0.12)">🗺️</div>
+        <div>
+          <div class="problem-card-title">Far from town</div>
+          <div class="problem-card-text">The campus location in Ayer Keroh makes travelling to specialty shops inconvenient without transport.</div>
+        </div>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-icon" style="background:rgba(255,209,102,0.12)">🛒</div>
+        <div>
+          <div class="problem-card-title">Limited variety</div>
+          <div class="problem-card-text">Nearby stores mainly stock common local products — imported and premium snacks are nearly impossible to find.</div>
+        </div>
+      </div>
+      <div class="problem-card reveal">
+        <div class="problem-icon" style="background:rgba(6,214,160,0.12)">💸</div>
+        <div>
+          <div class="problem-card-title">Budget constraints</div>
+          <div class="problem-card-text">Students on RM500–1500/month need affordable options that don't sacrifice quality or excitement.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution" id="solution">
+  <div class="solution-inner">
+    <div class="solution-visual reveal">
+      <div class="snack-emoji-grid">
+        <span>🍫</span><span>🍜</span><span>🍬</span><span>🧃</span>
+        <span>🍪</span><span>🥨</span><span>🍟</span><span>🍭</span>
+        <span>🧆</span><span>🍡</span><span>🥠</span><span>🍩</span>
+      </div>
+      <div class="solution-tagline" style="margin-top:24px">International flavors. Student prices.</div>
+    </div>
+    <div>
+      <p class="section-label reveal">Our Solution</p>
+      <h2 class="section-title reveal">Premium snacks, curated &amp; delivered.</h2>
+      <div class="solution-features">
+        <div class="solution-feat reveal">
+          <div class="feat-dot"></div>
+          <div>
+            <div class="feat-title">Curated bundles for student taste</div>
+            <div class="feat-desc">Every bundle is thoughtfully designed with a mix of international flavors and local favorites — no random assortments.</div>
+          </div>
+        </div>
+        <div class="solution-feat reveal">
+          <div class="feat-dot" style="background:var(--accent2)"></div>
+          <div>
+            <div class="feat-title">Doorstep &amp; campus delivery</div>
+            <div class="feat-desc">Delivered directly to your hostel or a convenient campus pickup point. Zero travel required.</div>
+          </div>
+        </div>
+        <div class="solution-feat reveal">
+          <div class="feat-dot" style="background:var(--accent3)"></div>
+          <div>
+            <div class="feat-title">Budget-friendly bundles</div>
+            <div class="feat-desc">Starting from just RM15 — premium snacking that fits a student's monthly budget, no compromise needed.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUNDLES / PRICING -->
+<section class="bundles" id="bundles">
+  <div class="bundles-head">
+    <p class="section-label reveal">Our Bundles</p>
+    <h2 class="section-title reveal">Pick your snack adventure.</h2>
+    <p class="section-body reveal" style="margin-top:12px;max-width:500px;margin-left:auto;margin-right:auto">Three tiers to suit every craving and budget. Subscribe for 10% off every order.</p>
+  </div>
+  <div class="bundles-grid">
+    <div class="bundle-card reveal">
+      <div class="bundle-emoji">🎒</div>
+      <div class="bundle-name">Basic Bundle</div>
+      <div class="bundle-count">5 snacks inside</div>
+      <div class="bundle-price">RM15<span>/bundle</span></div>
+      <ul class="bundle-features">
+        <li>5 curated imported snacks</li>
+        <li>Mix of sweet &amp; savoury</li>
+        <li>Campus delivery available</li>
+      </ul>
+      <a class="bundle-btn outline" href="https://zunzeze.github.io/Bundle-bites-Prototype/" style="display: flex; align-items: center; justify-content: center; text-decoration: none; height: 45px;">Order via Website</a>
+    </div>
+    <div class="bundle-card featured reveal">
+      <div class="bundle-badge">Popular</div>
+      <div class="bundle-emoji">⭐</div>
+      <div class="bundle-name">Premium Bundle</div>
+      <div class="bundle-count">8 snacks inside</div>
+      <div class="bundle-price">RM25<span>/bundle</span></div>
+      <ul class="bundle-features">
+        <li>8 premium imported snacks</li>
+        <li>International flavors variety</li>
+        <li>Priority campus pickup</li>
+      </ul>
+      <a class="bundle-btn solid" href="https://zunzeze.github.io/Bundle-bites-Prototype/" style="text-align: center; display: block; text-decoration: none; padding: 13px 0; line-height: 1;">Order via Website</a>
+    </div>
+    <div class="bundle-card reveal">
+      <div class="bundle-emoji">🎁</div>
+      <div class="bundle-name">Deluxe Bundle</div>
+      <div class="bundle-count">12 snacks inside</div>
+      <div class="bundle-price">RM35<span>/bundle</span></div>
+      <ul class="bundle-features">
+        <li>12 exclusive imported snacks</li>
+        <li>Rare &amp; limited flavors</li>
+        <li>Dorm doorstep delivery</li>
+      </ul>
+      <a class="bundle-btn outline" href="https://zunzeze.github.io/Bundle-bites-Prototype/" style="text-align: center; display: block; text-decoration: none; padding: 13px 0; line-height: 1;">Order via Website</a>
+    </div>
+  </div>
+  <p class="sub-note reveal" style="margin-top:32px">Subscribe for weekly or monthly deliveries and save <strong>10% on every order.</strong></p>
+</section>
+
+<!-- VALUE PROPS -->
+<section class="values">
+  <div class="container">
+    <div class="values-head">
+      <p class="section-label reveal">Why Bundle Bites</p>
+      <h2 class="section-title reveal">Everything a student snacker needs.</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal">
+        <div class="value-icon">🚀</div>
+        <div class="value-title">Convenience First</div>
+        <div class="value-desc">No car? No problem. Snack bundles delivered directly to your dorm or campus pickup point — hassle-free.</div>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-icon">🌍</div>
+        <div class="value-title">Global Variety</div>
+        <div class="value-desc">A curated mix of imported and local premium snacks you simply cannot find at the nearby convenience store.</div>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-icon">💰</div>
+        <div class="value-title">Student-Friendly Pricing</div>
+        <div class="value-desc">Bundle pricing makes premium snacking accessible within a RM15–RM35 range — crafted for student budgets.</div>
+      </div>
+      <div class="value-card reveal">
+        <div class="value-icon">🎯</div>
+        <div class="value-title">Curated for You</div>
+        <div class="value-desc">Each bundle is carefully selected based on trending flavors and peer recommendations — never a random grab bag.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="container">
+    <div class="how-head">
+      <p class="section-label reveal">How It Works</p>
+      <h2 class="section-title reveal">Snacks in 5 simple steps.</h2>
+    </div>
+    <div class="how-steps">
+      <div class="how-step reveal">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">Browse on Instagram</div>
+          <div class="step-desc">Check out our latest bundle drops on <strong>@bundlebites.mmu</strong></div>
+        </div>
+      </div>
+      <div class="how-step reveal">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">Place Your Order</div>
+          <div class="step-desc"> Click on wesbite link and place order — super quick</div>
+        </div>
+      </div>
+      <div class="how-step reveal">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">Pay &amp; Confirm</div>
+          <div class="step-desc">Online transfer accepted — we'll confirm your order instantly</div>
+        </div>
+      </div>
+    </div>
+    <div class="how-steps" style="margin-top:40px">
+      <div class="how-step reveal">
+        <div class="step-num">4</div>
+        <div>
+          <div class="step-title">Get Notified</div>
+          <div class="step-desc">We'll WhatsApp you when your bundle is ready for pickup or on its way</div>
+        </div>
+      </div>
+      <div class="how-step reveal">
+        <div class="step-num">5</div>
+        <div>
+          <div class="step-title">Enjoy &amp; Share</div>
+          <div class="step-desc">Dig in and tag us — your snack journey deserves to go viral 🎉</div>
+        </div>
+      </div>
+      <div class="how-step"><!-- spacer --></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section class="market" id="market">
+  <div class="market-inner">
+    <div>
+      <p class="section-label reveal">Who We Serve</p>
+      <h2 class="section-title reveal">Built for the MMU Melaka community.</h2>
+      <p class="section-body reveal" style="margin-top:20px">We focus on university students aged 18–25 living on or near campus — adventurous eaters who value variety, convenience, and are always hunting for the next great snack inspired by social media trends.</p>
+      <p class="section-body reveal" style="margin-top:12px">Whether you're in a hostel, renting nearby, or just craving something beyond the usual — Bundle Bites was made for you.</p>
+    </div>
+    <div class="market-stats">
+      <div class="market-stat-card reveal">
+        <div class="stat-num" style="color:var(--accent)">18–25</div>
+        <div class="stat-label">Target age group</div>
+      </div>
+      <div class="market-stat-card reveal">
+        <div class="stat-num" style="color:var(--accent2)">RM1,500</div>
+        <div class="stat-label">Max monthly budget</div>
+      </div>
+      <div class="market-stat-card reveal">
+        <div class="stat-num" style="color:var(--accent3)">500+</div>
+        <div class="stat-label">Subscriber target</div>
+      </div>
+      <div class="market-stat-card reveal">
+        <div class="stat-num" style="color:var(--text)">MMU</div>
+        <div class="stat-label">Melaka campus base</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-glow"></div>
+  <div style="position:relative;z-index:1">
+    <p class="section-label reveal" style="justify-content:center;display:flex">Get Started</p>
+    <h2 class="section-title reveal">Ready to upgrade your snack game?</h2>
+    <p class="section-body reveal">DM us on Instagram or drop us a message on WhatsApp. Your first bundle is just a few taps away.</p>
+    <div class="cta-actions reveal">
+      <a href="https://instagram.com/bundlebites.mmu" target="_blank" class="btn-primary">@bundlebites.mmu</a>
+      <a href="mailto:bundlebites@gmail.com" class="btn-ghost">bundlebites@gmail.com</a>
+    </div>
+    <p class="cta-meta reveal">Seeking RM5,000 seed funding to launch · <a href="mailto:bundlebites@gmail.com">Investor inquiries welcome</a></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Bundle<span>Bites</span></div>
+    <div class="footer-links">
+      <a href="#problem">Problem</a>
+      <a href="#bundles">Bundles</a>
+      <a href="#how">How It Works</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div>
+      <a href="mailto:bundlebites@gmail.com" style="font-size:0.85rem;color:var(--muted);text-decoration:none">bundlebites@gmail.com</a>
+    </div>
+  </div>
+  <p class="footer-copy">© 2025 Bundle Bites · MMU Melaka · Global Cravings, Local Delivery.</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger children inside grids
+  document.querySelectorAll('.bundles-grid, .values-grid, .problem-cards, .market-stats').forEach(parent => {
+    [...parent.children].forEach((child, i) => {
+      child.style.transitionDelay = `${i * 0.09}s`;
+    });
+  });
+
+  // Order button
+  function orderNow(tier) {
+    window.open('https://instagram.com/bundlebites.mmu', '_blank');
+  }
+</script>
+</body>
+</html>
